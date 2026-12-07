@@ -135,6 +135,7 @@ sessions listed per row. Lead: Jayakumar Devaraj (gates and decisions).
 | Mark two old audit documents as superseded (item 2.2) | files changed (by path): docs 2 | docs/superseded-notes | #135 | 1a556519 |
 | Orchestration log: PRs #120-#133 (item 2.3) | files changed (by path): docs 1 | docs/orchestration-log-120-133 | #136 | 1a556519 |
 | Provenance manifest from now on (item 2.4) | files changed (by path): docs 4, other 3, tests 2 | docs/provenance-manifest | #137 | 1a556519 |
+| Upgrade base-image packages past fixable HIGH CVEs (scheduled scan) | files changed (by path): docs 1, other 5 | fix/base-image-cves | #139 | e61b7a84 |
 
 
 
