@@ -1,5 +1,9 @@
 # Development image for the chat window (Vite dev server on :5173). Runs as the non-root `node` user.
 FROM node:24.22.2-slim
+# The base tag still ships these below Debian's fixes for HIGH CVEs (ADR 0014).
+RUN apt-get update && apt-get install -y --no-install-recommends --only-upgrade \
+    zlib1g libzstd1 libpam-modules libpam-modules-bin libpam-runtime libpam0g \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY package.json package-lock.json ./
 # npm is needed only to install; removed after, since its bundled undici has fixable HIGH CVEs that no
