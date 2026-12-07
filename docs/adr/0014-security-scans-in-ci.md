@@ -36,3 +36,11 @@ longer rebuilt) and 37 more in Python packages; they were cleared in #95 and #98
   images. `python:3.13.18-slim` still ships `1:1.3.dfsg+really1.3.1-1+b1`, and Debian fixed them in
   `1:1.3.dfsg+really1.3.1-1+deb13u1`. Each runtime stage upgrades only `zlib1g` from Debian, so the rest of the
   image stays as the tag ships it. The upgrade can go once a rebuilt tag carries the fix.
+
+## Addendum 2026-12-07: openssl, libzstd1 and the frontend's base packages upgraded
+- The scheduled scans of 2026-11-30 and 2026-12-07 failed on fixable HIGH CVEs the base tags still ship:
+  `libzstd1` (CVE-2026-124851) and `openssl` / `libssl3t64` / `openssl-provider-legacy` (CVE-2026-107494,
+  CVE-2026-124709) in the four Python images, and `libpam-modules` (CVE-2025-6020), `libzstd1` and `zlib1g`
+  (CVE-2026-85091) in the frontend's `node:24.22.2-slim`. Each image's upgrade line now names these packages,
+  and the frontend gains the same `--only-upgrade` step. As before, the rest of each image stays as the tag
+  ships it, and a package comes off the list once a rebuilt tag carries its fix.
